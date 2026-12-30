@@ -1,11 +1,3 @@
-<!--
-CODE PUSH TO GITHUB COMMANDS
-
-1st  "git add ." meaning - add a entire file into git
-2nd "git commit -m "what u change mention here for reference" "
-3rd  "git push" OR "git push origin main"
--->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,577 +8,8 @@ CODE PUSH TO GITHUB COMMANDS
     content="Portfolio of Hema Leelavathi N, Aspiring Software Engineer and B.E Computer Science and Engineering student specializing in Python Full Stack Development."
   />
   <title>Hema Leelavathi N | Developer Portfolio</title>
-
-  <style>
-    /* ================================
-       Base Reset & Design Tokens
-       ================================ */
-    :root {
-      --bg-color: #000000;
-      --surface-color: rgba(17, 24, 39, 0.85);
-      --text-primary: #ffffff;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent-blue: #38bdf8;
-      --btn-blue: #0066d6;
-      --card-radius: 20px;
-      --btn-radius: 10px;
-      --header-height: 76px;
-      --transition-fast: 0.3s ease;
-      --transition-card: 0.4s ease;
-    }
-
-    *,
-    *::before,
-    *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-    }
-
-    body {
-      background: var(--bg-color);
-      color: var(--text-primary);
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--accent-blue);
-      outline-offset: 3px;
-    }
-
-    /* Skip link for keyboard accessibility */
-    .skip-link {
-      position: absolute;
-      top: -100%;
-      left: 16px;
-      background: var(--accent-blue);
-      color: #000000;
-      padding: 10px 16px;
-      border-radius: 6px;
-      font-weight: bold;
-      text-decoration: none;
-      z-index: 2000;
-    }
-
-    .skip-link:focus {
-      top: 12px;
-    }
-
-    /* ================================
-       Header & Navigation (Flexbox)
-       ================================ */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
-      padding: 18px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: var(--text-primary);
-      text-decoration: none;
-      white-space: nowrap;
-      transition: color var(--transition-fast);
-    }
-
-    .logo:hover {
-      color: var(--accent-blue);
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-    }
-
-    .nav-links {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-links a {
-      color: var(--text-primary);
-      text-decoration: none;
-      font-size: 1rem;
-      padding: 6px 4px;
-      transition: color var(--transition-fast);
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent-blue);
-    }
-
-    .menu-toggle {
-      display: none;
-      background: transparent;
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      border-radius: 8px;
-      color: var(--text-primary);
-      padding: 8px 10px;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      transition: border-color var(--transition-fast), color var(--transition-fast);
-    }
-
-    .menu-toggle:hover {
-      border-color: var(--accent-blue);
-      color: var(--accent-blue);
-    }
-
-    .menu-toggle svg {
-      width: 22px;
-      height: 22px;
-      display: block;
-    }
-
-    /* ================================
-       Main Layout & Sections
-       ================================ */
-    main {
-      width: 100%;
-    }
-
-    section {
-      padding: 60px 24px;
-      text-align: center;
-      scroll-margin-top: var(--header-height);
-    }
-
-    .title {
-      color: var(--accent-blue);
-      font-size: clamp(1.75rem, 4vw, 2.2rem);
-      margin-bottom: 36px;
-    }
-
-    /* Home / Hero */
-    .home {
-      color: var(--text-secondary);
-      padding: 96px 24px 80px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .home h1 {
-      font-size: clamp(1.85rem, 5vw, 2.5rem);
-      color: var(--text-primary);
-      margin-bottom: 12px;
-      line-height: 1.25;
-    }
-
-    .home .subtitle {
-      font-size: clamp(1rem, 2.5vw, 1.15rem);
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 12px 25px;
-      background: var(--btn-blue);
-      color: var(--text-primary);
-      text-decoration: none;
-      border-radius: var(--btn-radius);
-      font-size: 1rem;
-      font-weight: 600;
-      transition:
-        transform var(--transition-fast),
-        background-color var(--transition-fast),
-        color var(--transition-fast),
-        box-shadow var(--transition-fast);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-    }
-
-    .btn:hover {
-      transform: translateY(-5px) scale(1.05);
-      background: var(--accent-blue);
-      color: #0b1120;
-      box-shadow: 0 0 20px var(--accent-blue);
-    }
-
-    #message {
-      margin-top: 16px;
-      min-height: 1.5em;
-      color: #4ade80;
-      font-weight: bold;
-      font-size: 0.95rem;
-    }
-
-    /* About */
-    .about-text {
-      max-width: 800px;
-      margin: 0 auto;
-      line-height: 1.8;
-      color: var(--text-secondary);
-      font-size: clamp(1rem, 2vw, 1.125rem);
-      text-align: justify;
-    }
-
-    /* ================================
-       Cards (Shared Aesthetic)
-       ================================ */
-    .card {
-      background: var(--surface-color);
-      color: var(--text-primary);
-      padding: 24px 20px;
-      border-radius: var(--card-radius);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-      transition:
-        transform var(--transition-card),
-        box-shadow var(--transition-card),
-        border-color var(--transition-card);
-      transform-style: preserve-3d;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      height: 100%;
-    }
-
-    @media (hover: hover) {
-      .card:hover {
-        transform: perspective(900px) rotateY(8deg) rotateX(6deg) translateY(-10px);
-        box-shadow: 0 0 25px var(--accent-blue);
-        border-color: rgba(56, 189, 248, 0.4);
-      }
-    }
-
-    /* ================================
-       Education & Projects (CSS Grid)
-       ================================ */
-    .education-grid,
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 10px 0;
-      width: 100%;
-    }
-
-    .education-grid .card {
-      justify-content: center;
-      gap: 14px;
-    }
-
-    .education-grid h3,
-    .projects-grid h3 {
-      font-size: 1.2rem;
-      line-height: 1.35;
-      color: var(--text-primary);
-    }
-
-    .education-grid p,
-    .projects-grid p {
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-      line-height: 1.65;
-    }
-
-    .project-img {
-      width: 100%;
-      height: 185px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 18px;
-    }
-
-    .projects-grid h3 {
-      margin-bottom: 12px;
-    }
-
-    .projects-grid p {
-      margin-bottom: 18px;
-    }
-
-    .projects-grid .btn {
-      margin-top: auto;
-    }
-
-    /* ================================
-       Skills (Flexbox)
-       ================================ */
-    .skills-container {
-      list-style: none;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 10px 0;
-    }
-
-    .skills-container .card {
-      width: clamp(140px, 20vw, 240px);
-      height: auto;
-      padding: 20px 16px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      justify-content: center;
-    }
-
-    /* ================================
-       Contact & Social Links
-       ================================ */
-    .contact-info {
-      font-style: normal;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      color: var(--text-secondary);
-      font-size: 1.05rem;
-      margin-bottom: 28px;
-    }
-
-    .contact-info a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: color var(--transition-fast);
-      word-break: break-word;
-    }
-
-    .contact-info a:hover {
-      color: var(--accent-blue);
-    }
-
-    .social-links {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 8px;
-    }
-
-    .social-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 20px;
-      background: var(--surface-color);
-      color: var(--text-primary);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: var(--btn-radius);
-      text-decoration: none;
-      font-size: 0.98rem;
-      font-weight: 600;
-      transition:
-        transform var(--transition-fast),
-        background-color var(--transition-fast),
-        color var(--transition-fast),
-        border-color var(--transition-fast),
-        box-shadow var(--transition-fast);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-    }
-
-    .social-btn svg {
-      width: 20px;
-      height: 20px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
-
-    .social-btn:hover {
-      transform: translateY(-4px);
-      background: var(--accent-blue);
-      color: #0b1120;
-      border-color: var(--accent-blue);
-      box-shadow: 0 0 18px var(--accent-blue);
-    }
-
-    /* ================================
-       Footer
-       ================================ */
-    footer {
-      background: var(--bg-color);
-      border-top: 1px solid rgba(56, 189, 248, 0.15);
-      color: var(--text-secondary);
-      text-align: center;
-      padding: 20px 16px;
-      font-size: 0.95rem;
-    }
-
-    /* ================================
-       Tablet Responsive (<= 1024px)
-       ================================ */
-    @media (max-width: 1024px) {
-      header {
-        padding: 16px 24px;
-      }
-
-      .nav-links {
-        gap: 20px;
-      }
-
-      section {
-        padding: 50px 20px;
-      }
-
-      .education-grid,
-      .projects-grid {
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 20px;
-      }
-    }
-
-    /* ================================
-       Mobile Responsive (<= 768px)
-       ================================ */
-    @media (max-width: 768px) {
-      header {
-        flex-wrap: wrap;
-        padding: 14px 20px;
-      }
-
-      .logo {
-        font-size: 1.25rem;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-      }
-
-      nav {
-        width: 100%;
-      }
-
-      .nav-links {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        gap: 6px;
-        padding: 12px 0 6px;
-        border-top: 1px solid rgba(56, 189, 248, 0.15);
-        margin-top: 8px;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-links li {
-        width: 100%;
-      }
-
-      .nav-links a {
-        display: block;
-        width: 100%;
-        padding: 10px 12px;
-        border-radius: 8px;
-        text-align: center;
-      }
-
-      .nav-links a:hover,
-      .nav-links a.active {
-        background: rgba(56, 189, 248, 0.12);
-      }
-
-      .home {
-        padding: 64px 20px 56px;
-      }
-
-      .about-text {
-        text-align: left;
-      }
-
-      .skills-container {
-        gap: 14px;
-      }
-
-      .skills-container .card {
-        width: calc(50% - 7px);
-        max-width: 220px;
-        font-size: 0.98rem;
-      }
-    }
-
-    /* ================================
-       Small Mobile (<= 480px)
-       ================================ */
-    @media (max-width: 480px) {
-      section {
-        padding: 40px 16px;
-      }
-
-      .home {
-        padding: 52px 16px 44px;
-      }
-
-      .education-grid,
-      .projects-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
-      .card {
-        padding: 20px 16px;
-      }
-
-      .project-img {
-        height: 170px;
-      }
-
-      .btn,
-      .social-btn {
-        width: 100%;
-        max-width: 280px;
-      }
-
-      .social-links {
-        flex-direction: column;
-      }
-    }
-
-    /* Accessibility: Respect reduced motion */
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -622,7 +45,6 @@ CODE PUSH TO GITHUB COMMANDS
   </header>
 
   <main id="main-content">
-    <!-- Home -->
     <section id="home" class="home" aria-labelledby="home-heading">
       <h1 id="home-heading">Hello, I'm Hema Leelavathi N👋</h1>
       <p class="subtitle">Aspiring Software Engineer</p>
@@ -639,7 +61,6 @@ CODE PUSH TO GITHUB COMMANDS
       <p id="message" role="status" aria-live="polite"></p>
     </section>
 
-    <!-- About -->
     <section id="about" aria-labelledby="about-heading">
       <h2 id="about-heading" class="title">About Me</h2>
 
@@ -655,12 +76,10 @@ CODE PUSH TO GITHUB COMMANDS
       </p>
     </section>
 
-    <!-- Education -->
     <section id="education" aria-labelledby="education-heading">
       <h2 id="education-heading" class="title">Education</h2>
 
       <div class="education-grid">
-        <!-- College -->
         <article class="card">
           <h3>B.E Computer Science and Engineering</h3>
           <p>Sethu Institute of Technology</p>
@@ -668,7 +87,6 @@ CODE PUSH TO GITHUB COMMANDS
           <p>CGPA : 8.2 (Up to 4th Semester)</p>
         </article>
 
-        <!-- HSC -->
         <article class="card">
           <h3>Higher Secondary Education</h3>
           <p>Meenakshi Matric Hr. Sec School</p>
@@ -676,7 +94,6 @@ CODE PUSH TO GITHUB COMMANDS
           <p>Percentage : 85.3%</p>
         </article>
 
-        <!-- SSLC -->
         <article class="card">
           <h3>SSLC</h3>
           <p>Meenakshi Matric Hr. Sec School</p>
@@ -686,7 +103,6 @@ CODE PUSH TO GITHUB COMMANDS
       </div>
     </section>
 
-    <!-- Skills -->
     <section id="skills" aria-labelledby="skills-heading">
       <h2 id="skills-heading" class="title">Skills</h2>
 
@@ -702,17 +118,17 @@ CODE PUSH TO GITHUB COMMANDS
       </ul>
     </section>
 
-    <!-- Projects -->
     <section id="projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading" class="title">My Projects</h2>
 
       <div class="projects-grid">
-        <!-- Project 1 -->
         <article class="card">
           <img
-            src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop"
-            alt="Travel Safety Assistance System helping travelers connect with emergency services"
+            src="images/travel-safety.webp"
+            alt="Handshake representing trust and assistance for the Travel Safety Assistance System"
             class="project-img"
+            width="640"
+            height="370"
             loading="lazy"
           />
 
@@ -734,12 +150,13 @@ CODE PUSH TO GITHUB COMMANDS
           </a>
         </article>
 
-        <!-- Project 2 -->
         <article class="card">
           <img
-            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop"
-            alt="Feedback Management System workspace representing user feedback collection and analysis"
+            src="images/feedback-system.webp"
+            alt="Person reviewing information on a laptop for the Feedback Management System"
             class="project-img"
+            width="640"
+            height="370"
             loading="lazy"
           />
 
@@ -760,12 +177,13 @@ CODE PUSH TO GITHUB COMMANDS
           </a>
         </article>
 
-        <!-- Project 3 -->
         <article class="card">
           <img
-            src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?q=80&w=1200&auto=format&fit=crop"
-            alt="Online Job Portal resume and job application interface concept"
+            src="images/online-job-portal.webp"
+            alt="Clipboard with a resume sheet, pen, and laptop representing the Online Job Portal"
             class="project-img"
+            width="640"
+            height="370"
             loading="lazy"
           />
 
@@ -787,7 +205,6 @@ CODE PUSH TO GITHUB COMMANDS
       </div>
     </section>
 
-    <!-- Contact -->
     <section id="contact" aria-labelledby="contact-heading">
       <h2 id="contact-heading" class="title">Contact</h2>
 
@@ -810,42 +227,31 @@ CODE PUSH TO GITHUB COMMANDS
           GitHub
         </a>
 
-        <!-- PLACEHOLDER: Replace YOUR-LINKEDIN-USERNAME with your actual LinkedIn profile URL -->
         <a
           href="https://www.linkedin.com/in/hema-leelavathi-n-196007373/"
           target="_blank"
           rel="noopener noreferrer"
           class="social-btn"
           title="LinkedIn Profile"
-          aria-label="Visit my LinkedIn Profile"
+          aria-label="Visit Hema Leelavathi N on LinkedIn"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
           </svg>
           LinkedIn
         </a>
-        <a
-        href="mailto:hemaleelavathi2257@gmail.com"
-        class="social-btn"
-        title="Send me an email"
-        aria-label="Send an email to Hema Leelavathi N"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-        </svg>
-      Email
-</a>
 
-        <!-- <a
+        <a
           href="mailto:hemaleelavathi2257@gmail.com"
           class="social-btn"
+          title="Send me an email"
           aria-label="Send an email to Hema Leelavathi N"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
           </svg>
           Email
-        </a> -->
+        </a>
       </div>
     </section>
   </main>
@@ -853,50 +259,5 @@ CODE PUSH TO GITHUB COMMANDS
   <footer>
     <p>© 2026 Hema Leelavathi | Portfolio</p>
   </footer>
-
-  <script>
-    const menuToggle = document.getElementById("menu-toggle");
-    const navLinks = document.getElementById("nav-links");
-    const resumeBtn = document.getElementById("download-resume-btn");
-    const messageEl = document.getElementById("message");
-
-    // Toggle mobile navigation menu
-    if (menuToggle && navLinks) {
-      menuToggle.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("open");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-      });
-
-      // Close mobile menu when a nav link is selected
-      navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("open");
-          menuToggle.setAttribute("aria-expanded", "false");
-        });
-      });
-
-      // Close mobile menu on Escape key
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && navLinks.classList.contains("open")) {
-          navLinks.classList.remove("open");
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.focus();
-        }
-      });
-    }
-
-    // Show confirmation message when downloading resume
-    function showMessage(text = "Thanks for visiting my portfolio!") {
-      if (messageEl) {
-        messageEl.textContent = text;
-      }
-    }
-
-    if (resumeBtn) {
-      resumeBtn.addEventListener("click", () => {
-        showMessage("Resume download started! Thanks for visiting my portfolio.");
-      });
-    }
-  </script>
 </body>
 </html>
